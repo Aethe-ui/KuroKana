@@ -1,26 +1,239 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020308;
+  --background-elevated: rgba(10, 10, 10, 0.9);
+  --foreground: #f9fafb;
+  --accent: #e50914;
+  --accent-soft: rgba(229, 9, 20, 0.6);
+  --accent-muted: rgba(229, 9, 20, 0.12);
+  --accent-glow: 0 0 40px rgba(229, 9, 20, 0.55);
+  --border-subtle: rgba(248, 250, 252, 0.06);
+  --border-strong: rgba(248, 250, 252, 0.16);
+  --surface-soft: rgba(15, 23, 42, 0.85);
+  --surface-strong: rgba(15, 23, 42, 0.98);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-muted: var(--accent-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-strong: var(--surface-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(229, 9, 20, 0.2), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(239, 68, 68, 0.18), transparent 55%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 55%),
+    #020308;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      120deg,
+      rgba(15, 23, 42, 0.65),
+      transparent 35%,
+      transparent 65%,
+      rgba(15, 23, 42, 0.65)
+    ),
+    radial-gradient(circle at 20% 0%, rgba(229, 9, 20, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 100%, rgba(239, 68, 68, 0.22), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0.8;
+  z-index: -1;
+}
+
+.kk-grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      rgba(148, 163, 184, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.08) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center, black 0, transparent 75%);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.kk-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  z-index: -1;
+}
+
+.kk-glass {
+  background: radial-gradient(circle at top left, rgba(229, 9, 20, 0.16), transparent 50%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.85));
+  border-radius: 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 24px 120px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.9),
+    0 0 40px rgba(229, 9, 20, 0.28);
+  backdrop-filter: blur(28px) saturate(130%);
+}
+
+.kk-glass-soft {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.95),
+    rgba(15, 23, 42, 0.78)
+  );
+  border-radius: 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 18px 80px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.kk-card-border {
+  position: relative;
+}
+
+.kk-card-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(circle at 0% 0%, rgba(248, 250, 252, 0.18), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(248, 250, 252, 0.08), transparent 60%),
+    linear-gradient(
+      135deg,
+      rgba(229, 9, 20, 0.55),
+      rgba(129, 140, 248, 0.55),
+      rgba(248, 250, 252, 0.15)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.kk-border-glow {
+  box-shadow:
+    0 0 0 1px rgba(229, 9, 20, 0.65),
+    0 0 32px rgba(229, 9, 20, 0.65);
+}
+
+.kk-pill {
+  border-radius: 9999px;
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  background: radial-gradient(circle at top left, rgba(229, 9, 20, 0.25), transparent 60%),
+    rgba(15, 23, 42, 0.92);
+  box-shadow:
+    0 18px 80px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.94);
+}
+
+.kk-hero-title {
+  letter-spacing: 0.1em;
+}
+
+.kk-kanji-floating {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.kk-kanji-char {
+  position: absolute;
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 700;
+  color: rgba(229, 9, 20, 0.35);
+  text-shadow:
+    0 0 18px rgba(229, 9, 20, 0.75),
+    0 0 42px rgba(229, 9, 20, 0.7);
+  opacity: 0.36;
+  animation: kk-float 18s linear infinite;
+}
+
+@keyframes kk-float {
+  from {
+    transform: translateY(18vh) translateX(0);
+  }
+  to {
+    transform: translateY(-120vh) translateX(-12vw);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.kk-soft-fade {
+  animation: kk-soft-fade-in 700ms ease-out forwards;
+}
+
+@keyframes kk-soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.kk-focus-ring:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 1),
+    0 0 0 2px rgba(248, 250, 252, 0.9),
+    0 0 0 4px rgba(229, 9, 20, 0.6);
+}
+
+.kk-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.kk-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kk-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 9999px;
+  border: 2px solid rgba(15, 23, 42, 1);
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.4),
+    0 0 16px rgba(229, 9, 20, 0.7);
+}
+
+.kk-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 1);
 }
